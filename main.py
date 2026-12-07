@@ -1,6 +1,7 @@
 import helpers
 import data
 
+
 class TestUrbanRoutes:
 
     @classmethod
@@ -11,7 +12,7 @@ class TestUrbanRoutes:
             print("No se puede conectar a Urban Routes, verifica que el servidor esté encendido.")
 
     # Configurar la dirección de origen y destino
-    def test_urban_routes(self):
+    def test_set_route(self):
         # Agregar en S9
         pass
 
@@ -42,7 +43,7 @@ class TestUrbanRoutes:
 
     # Pedir 2 helados
     def test_order_2_ice_creams(self):
-        for i in range(2):
+        for _ in range(2):
             # Bucle for, que se repite 2 veces
             # Agregar en S9
             pass
