@@ -1,10 +1,28 @@
+from selenium import webdriver
+from selenium.webdriver import DesiredCapabilities
+
 import helpers
 import data
+
+from pages import UrbanRoutesPage
 
 
 class TestUrbanRoutes:
 
     @classmethod
+    def setup_class(cls):
+        # no modificar
+        capabilities = DesiredCapabilities.CHROME
+        capabilities["goog:loggingPrefs"] = {'performance': 'ALL'}
+
+        options = webdriver.ChromeOptions()
+        options.set_capability("goog:loggingPrefs", {"performance": "ALL"})
+
+        cls.driver = webdriver.Chrome(options=options)
+        cls.driver.implicitly_wait(5)
+        cls.driver.maximize_window()
+
+# Revisa que la URL no ha expirado
     def setup_class(cls):
         if helpers.is_url_reachable(data.URBAN_ROUTES_URL):
             print("Conectado al servidor de Urban Routes")
@@ -52,3 +70,7 @@ class TestUrbanRoutes:
     def test_car_search_model_appears(self):
         # Agregar en S9
         pass
+
+    @classmethod
+    def teardown_class(cls):
+        cls.driver.quit()
