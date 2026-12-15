@@ -1,5 +1,29 @@
+# Entornos virtuales y variables de entorno
 .venv/
+venv/
+.env
+
+# Archivos compilados y caché de Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Caché y reportes de pruebas (Pytest / Selenium)
+.pytest_cache/
+htmlcov/
+.coverage
+screenshots/
+
+# Configuración local de IDEs y Sistema Operativo
 .idea/
+.vscode/
 .DS_Store
 
-#Confirmación de adjunto al proyecto el archivo .gitignore. creado: 18 Noviembre 2026 4:01pm
+
+¿Qué mejora con esta estructura?
+
+• Mantiene lo que ya tengo: Conserva .venv/, .idea/ y .DS_Store intactos.
+• Soluciona el problema actual: Bloquea definitivamente __pycache__/, *.py[cod] y .pytest_cache/ para que GitHub
+  Desktop no me vuelve a mostrar archivos temporales tras correr las pruebas.
+• Previene futuros errores en QA: Ignora carpetas típicas de reportes o capturas de pantalla de fallos
+  (screenshots/, .coverage) y archivos de credenciales (.env).
