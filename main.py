@@ -29,48 +29,71 @@ class TestUrbanRoutes:
         else:
             print("No se puede conectar a Urban Routes, verifica que el servidor esté encendido.")
 
-    # Configurar la dirección de origen y destino
+    # 1. Configurar la dirección de origen y destino
     def test_set_route(self):
-        # Agregar en S9
-        pass
+        self.driver.get(data.URBAN_ROUTES_URL)
+        routes_page = UrbanRoutesPage(self.driver)
+        routes_page.set_route(data.ADDRESS_FROM, data.ADDRESS_TO)
 
-    # Configurar la tarifa Comfort
+        assert routes_page.get_from_location() == data.ADDRESS_FROM
+        assert routes_page.get_to_location() == data.ADDRESS_TO
+
+    # 2. Configurar la tarifa Comfort
     def test_select_plan(self):
-        # Agregar en S9
-        pass
+        routes_page = UrbanroutesPage(self.driver)
+        routes_page.click_call_taxi_button()
+        routes_page.select_confort_tariff()
 
-    # Rellenar el número de teléfono
+        assert routes_page.get_selected_tariff() == "Confort"
+
+    # 3. Rellenar el número de teléfono
     def test_fill_phone_number(self):
-        # Agregar en S9
-        pass
+        routes_page = UrbanRoutesPage(self.driver)
+        routes_page.click_phone_number_button()
+        routes_page.enter_phone_number(data.PHONE_NUMBER)
+        routes_page.click_phone_next_button()
 
-    # Agregar una tarjeta de crédito
+        sms_code = helpers.retrieve_phone_code(self.driver)
+        routes_page.enter_sms_code(sms_code)
+        routes_page.click_sms_confirm_button()
+
+        assert routes_page.get_saved_phone_number() == data.PHONE_NUMBER
+
+    # 4. Agregar una tarjeta de crédito
     def test_fill_card(self):
-        # Agregar en S9
-        pass
+        routes_page = UrbanRoutesPage(self.driver)
+        routes_page.add_credit_card(data.CARD_NUMBER, data.CARD_CODE)
 
-    # Escribir un comentario para el controlador
+        assert routes_page.get_saved_payment_method() == 'Tarjeta'
+
+    # 5. Escribir un comentario para el controlador
     def test_comment_for_driver(self):
-        # Agregar en S9
-        pass
+        routes_page = UrbanRoutesPage(self.driver)
+        routes_page.enter_comment_for_driver(data.MESSAGE_FOR_DRIVER)
 
-    # Pedir una manta y pañuelos
+        assert routes_page.get_comment_for_driver () == data.MESSAGE_FOR_DRIVER
+
+    # 6. Pedir una manta y pañuelos
     def test_order_blanket_and_handkerchiefs(self):
-        # Agregar en S9
-        pass
+        routes_page = UrbanRoutesPage(self.driver)
+        routes_page.click_blanket_and_handkerchiefs_switch()
 
-    # Pedir 2 helados
+        assert routes_page.is_blanket_and_handkerchiefs_selected() is True
+
+    # 7. Pedir 2 helados
     def test_order_2_ice_creams(self):
-        for _ in range(2):
-            # Bucle for, que se repite 2 veces
-            # Agregar en S9
-            pass
+        routes_page = UrbanRoutesPage(self.driver)
+        routes_page.order_ice_creams(2)
 
-    # Verificar que aparece el modal para buscar un taxi
+        assert routes_page.get_ice_cream_count() == 2
+
+    # 8. Verificar que aparece el modal para buscar un taxi
     def test_car_search_model_appears(self):
-        # Agregar en S9
-        pass
+        routes_page = UrbanRoutesPage(self.driver)
+        routes_page.click_order_taxi_button()
 
+        assert routes_page.is_car_search_modal_displayed() is True
+            
     @classmethod
     def teardown_class(cls):
         cls.driver.quit()
