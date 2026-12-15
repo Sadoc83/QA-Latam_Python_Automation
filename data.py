@@ -5,7 +5,7 @@
 # prueba.
 
 # Url obtenida al iniciar servidor
-URBAN_ROUTES_URL = 'https://cnt-ca6221f9-885e-4995-bcca-11ac536a5dde.containerhub.tripleten-services.com/'
+URBAN_ROUTES_URL = 'https://cnt-7de85f41-ca26-4d4e-8903-243a2653b992.containerhub.tripleten-services.com?lng=es'
 
 
 ADDRESS_FROM = 'East 2nd Street, 601'

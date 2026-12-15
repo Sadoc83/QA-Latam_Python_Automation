@@ -1,11 +1,8 @@
 from selenium import webdriver
 from selenium.webdriver import DesiredCapabilities
-
 import helpers
 import data
-
 from pages import UrbanRoutesPage
-
 
 class TestUrbanRoutes:
 
@@ -22,12 +19,11 @@ class TestUrbanRoutes:
         cls.driver.implicitly_wait(5)
         cls.driver.maximize_window()
 
-# Revisa que la URL no ha expirado
-    def setup_class(cls):
+        # Revisa que la URL no ha expirado
         if helpers.is_url_reachable(data.URBAN_ROUTES_URL):
-            print("Conectado al servidor de Urban Routes")
+            print("Connected to the Urban Routes server")
         else:
-            print("No se puede conectar a Urban Routes, verifica que el servidor esté encendido.")
+            print("Cannot connect to Urban Routes. Check the server is on and still running")
 
     # 1. Configurar la dirección de origen y destino
     def test_set_route(self):
@@ -40,11 +36,11 @@ class TestUrbanRoutes:
 
     # 2. Configurar la tarifa Comfort
     def test_select_plan(self):
-        routes_page = UrbanroutesPage(self.driver)
+        routes_page = UrbanRoutesPage(self.driver)
         routes_page.click_call_taxi_button()
-        routes_page.select_confort_tariff()
+        routes_page.select_comfort_tariff()
 
-        assert routes_page.get_selected_tariff() == "Confort"
+        assert routes_page.get_selected_tariff() == "Comfort"
 
     # 3. Rellenar el número de teléfono
     def test_fill_phone_number(self):
@@ -93,7 +89,7 @@ class TestUrbanRoutes:
         routes_page.click_order_taxi_button()
 
         assert routes_page.is_car_search_modal_displayed() is True
-            
+
     @classmethod
     def teardown_class(cls):
         cls.driver.quit()

@@ -11,11 +11,11 @@ class UrbanRoutesPage:
 
     # 2. Tarifa Comfort
     CALL_TAXI_BUTTON = (By.XPATH, '//button[contains(text(), "Pedir un taxi")]')
-    COMFORT_TARIF_CARD = (By.XPATH, '//div[contains(text(), "Comfort")]')
-    ACTIVE_TARIFF_TITTLE = (By.XPATH, '//div[@class = "tcard active"]//div[@class= "tcard-tittle"]')
+    COMFORT_TARIFF_CARD = (By.XPATH, '//div[contains(text(), "Comfort")]')
+    ACTIVE_TARIFF_TITLE = (By.XPATH, '//div[@class="tcard active"]//div[@class= "tcard-title"]')
 
     # 3. Número de teléfono
-    PHONE_NUMBER_BUTTON = (By.XPATH, '//div[@class = "np-button"]//div[contains(text(), "Número de teléfono]')
+    PHONE_NUMBER_BUTTON = (By.XPATH, '//div[@class="np-button"]//div[contains(text(), "Número de teléfono")]')
     PHONE_INPUT = (By.ID, 'phone')
     PHONE_NEXT_BUTTON = (By.CSS_SELECTOR, '.full')
     SMS_CODE_INPUT = (By.ID, 'code')
@@ -23,12 +23,12 @@ class UrbanRoutesPage:
     SAVED_PHONE_TEXT = (By.CLASS_NAME, 'np-text')
 
     # 4. Método de pago (tarjeta)
-    PAYMENT_METHOD_BUTTON =  (By.XPATH, '//div[@class = "pp-button filled"]//div[contains(text(), "Método de pago")]')
+    PAYMENT_METHOD_BUTTON =  (By.XPATH, '//div[@class="pp-button filled"]//div[contains(text(), "Método de pago")]')
     ADD_CARD_BUTTON = (By.XPATH, '//div[contains(text(), "Agregar tarjeta")]')
     CARD_NUMBER_INPUT = (By.ID, 'number')
-    CARD_CODE_INPUT = (By.XPATH, '//input[@class = "card-input" and @id="code"]')
+    CARD_CODE_INPUT = (By.XPATH, '//input[@class="card-input" and @id="code"]')
     ADD_CARD_CONFIRM_BUTTON = (By.XPATH, '//button[contains(text(), "Agregar")]')
-    CLOSE_PAYMENT_MODAL_BUTTON = (By.XPATH, '//div[@class= "payment-picker open"]//button[@class="close-button section-close"]')
+    CLOSE_PAYMENT_MODAL_BUTTON = (By.XPATH, '//div[@class="payment-picker open"]//button[@class="close-button section-close"]')
     SAVED_PAYMENT_METHOD_TEXT = (By.CLASS_NAME, 'pp-value-text')
 
     # 5. Comentario para el condutor
@@ -40,10 +40,10 @@ class UrbanRoutesPage:
 
     # 7. Helados
     ICE_CREAM_PLUS_BUTTON = (By.CLASS_NAME, 'counter-plus')
-    ICE_CREAM_COUNTER_VALUE = (By.CLASS_NAME, 'counter-counter')
+    ICE_CREAM_COUNTER_VALUE = (By.CLASS_NAME, 'counter-value')
 
     # 8. Ordenar taxi y modal de búsqueda
-    ORDER_TAXI_BUTTOM = (By.CLASS_NAME, 'smart-button-wrapper')
+    ORDER_TAXI_BUTTON = (By.CLASS_NAME, 'smart-button-wrapper')
     CAR_SEARCH_MODAL = (By.CLASS_NAME, 'order-body')
 
     def __init__(self, driver):
